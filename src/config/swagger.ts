@@ -1,0 +1,36 @@
+import swaggerJsdoc from "swagger-jsdoc";
+
+const options: swaggerJsdoc.Options = {
+    definition: {
+        openapi: "3.0.0",
+        info: {
+            title: "Tea Shop Backend API",
+            version: "1.0.0",
+            description: "Tea Shop Backend API Documentation",
+        },
+        servers: [
+            {
+                url: `http://localhost:${process.env.PORT}`,
+                description: "Development Server",
+            },
+        ],
+        components: {
+            securitySchemes: {
+                apiKeyAuth: {
+                    type: "apiKey",
+                    in: "header",
+                    name: "x-api-key",
+                    description: "Enter your API key",
+                },
+            },
+        },
+        security: [
+            {
+                apiKeyAuth: [],
+            },
+        ],
+    },
+    apis: ["./src/routes/**/*.ts", "./src/**/*.ts"],
+};
+
+export const swaggerSpec = swaggerJsdoc(options);
