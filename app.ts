@@ -8,6 +8,7 @@ import swaggerUi from "swagger-ui-express";
 import { swaggerSpec } from "./src/config/swagger";
 import apiKeyMiddleware from "./src/middleware/apiKeyMiddleware";
 import authRoutes from "./src/modules/auth/authRoutes";
+import sellingItemRoutes from "./src/modules/sellingItem/sellingItemRoutes";
 
 const app: Application = express();
 
@@ -45,5 +46,6 @@ app.get("/", (req: Request, res: Response) => {
 app.use(apiKeyMiddleware);
 
 app.use("/api/auth", authRoutes);
+app.use("/api/selling-items", sellingItemRoutes);
 
 export default app;

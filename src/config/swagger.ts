@@ -1,3 +1,4 @@
+
 import swaggerJsdoc from "swagger-jsdoc";
 
 const options: swaggerJsdoc.Options = {
@@ -21,6 +22,12 @@ const options: swaggerJsdoc.Options = {
                     in: "header",
                     name: "x-api-key",
                     description: "Enter your API key",
+                },
+                bearerAuth: {
+                    type: "http",
+                    scheme: "bearer",
+                    bearerFormat: "JWT",
+                    description: "Enter your JWT token",
                 },
             },
         },
