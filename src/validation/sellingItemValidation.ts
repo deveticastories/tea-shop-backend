@@ -1,12 +1,6 @@
 
 import { z } from "zod";
 
-const SELLING_ITEM_UNITS = [
-    "pcs",
-    "cup",
-    "glass",
-    "plate",
-] as const;
 
 const SELLING_ITEM_AVAILABILITY_STATUSES = [
     "Available",
@@ -27,7 +21,6 @@ export const createSellingItemValidation = z.object({
         .number()
         .min(0, "Price cannot be negative."),
 
-    unit: z.enum(SELLING_ITEM_UNITS),
 
     availabilityStatus: z
         .enum(SELLING_ITEM_AVAILABILITY_STATUSES)
@@ -51,10 +44,7 @@ export const updateSellingItemValidation = z
             .min(0, "Price cannot be negative.")
             .optional(),
 
-        unit: z
-            .enum(SELLING_ITEM_UNITS)
-            .optional(),
-
+      
         availabilityStatus: z
             .enum(SELLING_ITEM_AVAILABILITY_STATUSES)
             .optional(),

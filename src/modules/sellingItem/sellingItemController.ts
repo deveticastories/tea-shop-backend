@@ -112,7 +112,6 @@ export const getAllSellingItems = async (
         );
 
         const search = req.query.search?.toString();
-        const unit = req.query.unit?.toString();
         const availabilityStatus =
             req.query.availabilityStatus?.toString();
 
@@ -129,11 +128,7 @@ export const getAllSellingItems = async (
                 limit,
                 {
                     search,
-                    unit: unit as
-                        | "pcs"
-                        | "cup"
-                        | "glass"
-                        | "plate",
+        
                     availabilityStatus: availabilityStatus as
                         | "Available"
                         | "Sold out",
@@ -145,6 +140,7 @@ export const getAllSellingItems = async (
             success: true,
             message: message.SELLING_ITEM_FETCHED,
             data: result.sellingItems,
+            counts: result.counts,
             pagination: result.pagination,
         });
     } catch (error) {

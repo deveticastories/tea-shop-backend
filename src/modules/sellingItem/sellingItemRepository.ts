@@ -3,7 +3,6 @@ import mongoose from "mongoose";
 import type {
     SellingItem,
     SellingItemDocument,
-    SellingItemUnit,
     SellingItemAvailabilityStatus,
 } from "../../models/sellingItemModel";
 import SellingItemModel from "../../models/sellingItemModel";
@@ -75,7 +74,6 @@ export const updateById = async (
 
 interface SellingItemFilters {
     search?: string;
-    unit?: SellingItemUnit;
     availabilityStatus?: SellingItemAvailabilityStatus;
     status?: boolean;
 }
@@ -94,19 +92,13 @@ export const getAllSellingItems = async (
     };
 
     if (filters.search) {
-        const searchRegex = {
+        query.name = {
             $regex: escapeRegex(filters.search),
             $options: "i",
         };
-
-        query.$or = [
-            { name: searchRegex },
-        ];
     }
 
-    if (filters.unit) {
-        query.unit = filters.unit;
-    }
+   
 
     if (filters.availabilityStatus) {
         query.availabilityStatus = filters.availabilityStatus;
@@ -118,26 +110,41 @@ export const getAllSellingItems = async (
 
     const skip = (page - 1) * limit;
 
-    const [sellingItems, totalRecords] = await Promise.all([
+    const [
+        sellingItems,
+        total,
+        availableCount,
+        soldOutCount,
+    ] = await Promise.all([
         SellingItemModel.find(query)
             .sort({ createdAt: -1 })
             .skip(skip)
             .limit(limit),
 
         SellingItemModel.countDocuments(query),
-    ]);
 
-    const totalPages = Math.ceil(totalRecords / limit);
+        SellingItemModel.countDocuments({
+            isDeleted: false,
+            availabilityStatus: "Available",
+        }),
+
+        SellingItemModel.countDocuments({
+            isDeleted: false,
+            availabilityStatus: "Sold out",
+        }),
+    ]);
 
     return {
         sellingItems,
+        counts: {
+            available: availableCount,
+            soldOut: soldOutCount,
+        },
         pagination: {
-            currentPage: page,
+            totalRecords: total,
+            page,
             limit,
-            totalRecords,
-            totalPages,
-            hasPreviousPage: page > 1,
-            hasNextPage: page < totalPages,
+            totalPages: Math.ceil(total / limit),
         },
     };
 };

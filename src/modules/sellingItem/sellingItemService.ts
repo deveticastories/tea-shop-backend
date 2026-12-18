@@ -5,13 +5,11 @@ import * as sellingItemRepository from "./sellingItemRepository";
 import type {
     SellingItem,
     SellingItemDocument,
-    SellingItemUnit,
     SellingItemAvailabilityStatus,
 } from "../../models/sellingItemModel";
 
 interface SellingItemFilters {
     search?: string;
-    unit?: SellingItemUnit;
     availabilityStatus?: SellingItemAvailabilityStatus;
     status?: boolean;
 }
@@ -105,6 +103,8 @@ export const getAllSellingItems = async (
 
         logger.info("Selling items fetched successfully", {
             totalRecords: result.pagination.totalRecords,
+            availableCount: result.counts.available,
+            soldOutCount: result.counts.soldOut,
         });
 
         return result;
@@ -115,7 +115,6 @@ export const getAllSellingItems = async (
         throw error;
     }
 };
-
 export const getSellingItemById = async (
     id: string,
 ): Promise<SellingItemDocument> => {

@@ -2,14 +2,12 @@
 import mongoose, { Schema, type HydratedDocument } from "mongoose";
 import { BaseDocument, BaseSchema } from "./baseModel.js";
 
-export type SellingItemUnit = "pcs" | "cup" | "glass" | "plate";
 
 export type SellingItemAvailabilityStatus = "Available" | "Sold out";
 
 export interface SellingItem extends BaseDocument {
     name: string;
     price: number;
-    unit: SellingItemUnit;
     availabilityStatus: SellingItemAvailabilityStatus;
 }
 
@@ -27,11 +25,7 @@ const SellingItemSchema = new Schema<SellingItem>(
             required: true,
             min: 0,
         },
-        unit: {
-            type: String,
-            enum: ["pcs", "cup", "glass", "plate"],
-            required: true,
-        },
+       
         availabilityStatus: {
             type: String,
             enum: ["Available", "Sold out"],

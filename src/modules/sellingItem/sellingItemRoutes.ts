@@ -37,7 +37,7 @@ const router = Router();
  *             required:
  *               - name
  *               - price
- *               - unit
+ *         
  *             properties:
  *               name:
  *                 type: string
@@ -45,10 +45,7 @@ const router = Router();
  *               price:
  *                 type: number
  *                 example: 12
- *               unit:
- *                 type: string
- *                 enum: [pcs, cup, glass, plate]
- *                 example: cup
+ *             
  *               availabilityStatus:
  *                 type: string
  *                 enum: [Available, Sold out]
@@ -91,11 +88,6 @@ router.post(
  *         name: search
  *         schema:
  *           type: string
- *       - in: query
- *         name: unit
- *         schema:
- *           type: string
- *           enum: [pcs, cup, glass, plate]
  *       - in: query
  *         name: availabilityStatus
  *         schema:
@@ -169,10 +161,7 @@ router.get(
  *               price:
  *                 type: number
  *                 example: 15
- *               unit:
- *                 type: string
- *                 enum: [pcs, cup, glass, plate]
- *                 example: cup
+ *            
  *               availabilityStatus:
  *                 type: string
  *                 enum: [Available, Sold out]
