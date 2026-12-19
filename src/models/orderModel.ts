@@ -1,4 +1,3 @@
-
 import mongoose, {
     Schema,
     type HydratedDocument,
@@ -17,6 +16,7 @@ export interface OrderItem {
 
 export interface Order extends BaseDocument {
     orderType: OrderType;
+    orderDate: Date;
     items: OrderItem[];
     totalAmount: number;
     note?: string;
@@ -28,7 +28,7 @@ const OrderItemSchema = new Schema<OrderItem>(
     {
         sellingItemId: {
             type: Schema.Types.ObjectId,
-            ref: "SellingItem",
+            ref: "Item",
             required: true,
         },
         quantity: {
@@ -54,6 +54,11 @@ const OrderSchema = new Schema<Order>(
             enum: ["Total only", "Pick items"],
             required: true,
         },
+        orderDate: {
+            type: Date,
+            required: true,
+            default: Date.now,
+        },
         items: {
             type: [OrderItemSchema],
             default: [],
@@ -77,6 +82,7 @@ const OrderSchema = new Schema<Order>(
 OrderSchema.add(BaseSchema);
 
 OrderSchema.index({ createdAt: -1 });
+OrderSchema.index({ orderDate: -1 });
 OrderSchema.index({ "items.sellingItemId": 1 });
 
 const OrderModel = mongoose.model<Order>("Order", OrderSchema);

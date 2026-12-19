@@ -42,7 +42,7 @@ SellingItemSchema.add(BaseSchema);
 SellingItemSchema.index({ name: 1 });
 
 const SellingItemModel = mongoose.model<SellingItem>(
-    "SellingItem",
+    "Item",
     SellingItemSchema
 );
 

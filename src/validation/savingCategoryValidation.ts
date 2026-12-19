@@ -1,3 +1,4 @@
+
 import { z } from "zod";
 
 export const SAVING_REPEAT_TYPES = [
@@ -13,11 +14,19 @@ export const createSavingCategoryValidation = z.object({
     name: z
         .string()
         .trim()
-        .min(1, "Category name is required."),
+        .min(1, "Category name is required.")
+        .max(100, "Category name cannot exceed 100 characters."),
 
     targetAmount: z
-        .number()
-        .positive("Target amount must be greater than zero."),
+        .number({
+            error: "Target amount must be a valid number.",
+        })
+        .positive("Target amount must be greater than zero.")
+        .max(
+            999999999,
+            "Target amount exceeds the allowed limit.",
+        )
+        .finite("Target amount must be a valid number."),
 
     dueDate: z
         .string()
@@ -34,7 +43,9 @@ export const createSavingCategoryValidation = z.object({
             );
         }, "Invalid due date."),
 
-    repeats: z.enum(SAVING_REPEAT_TYPES),
+    repeats: z.enum(SAVING_REPEAT_TYPES, {
+        error: "Invalid saving repeat type.",
+    }),
 });
 
 export type CreateSavingCategoryInput = z.infer<

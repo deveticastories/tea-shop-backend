@@ -6,7 +6,7 @@ import type {
     SellingItem,
     SellingItemDocument,
     SellingItemAvailabilityStatus,
-} from "../../models/sellingItemModel";
+} from "../../models/itemModel";
 
 interface SellingItemFilters {
     search?: string;

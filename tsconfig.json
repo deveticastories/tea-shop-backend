@@ -13,6 +13,6 @@
 
     "forceConsistentCasingInFileNames": true
   },
-  "include": ["app.ts", "server.ts", "src/**/*.ts"],
+  "include": ["app.ts", "server.ts", "src/**/*.ts", "src/modules/purchase/purchaseRoutes.ts"],
   "exclude": ["node_modules", "dist"]
 }

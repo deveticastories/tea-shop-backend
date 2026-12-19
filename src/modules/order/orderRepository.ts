@@ -49,9 +49,13 @@ export const getAllOrders = async (
     }
 
     if (filters.startDate || filters.endDate) {
-        query.createdAt = {
-            ...(filters.startDate && { $gte: filters.startDate }),
-            ...(filters.endDate && { $lte: filters.endDate }),
+        query.orderDate = {
+            ...(filters.startDate && {
+                $gte: filters.startDate,
+            }),
+            ...(filters.endDate && {
+                $lte: filters.endDate,
+            }),
         };
     }
 
@@ -59,7 +63,7 @@ export const getAllOrders = async (
 
     const [orders, totalRecords, summary] = await Promise.all([
         OrderModel.find(query)
-            .sort({ createdAt: -1 })
+            .sort({ orderDate: -1 })
             .skip(skip)
             .limit(limit)
             .populate("items.sellingItemId", "name price"),

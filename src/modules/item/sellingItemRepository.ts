@@ -4,8 +4,8 @@ import type {
     SellingItem,
     SellingItemDocument,
     SellingItemAvailabilityStatus,
-} from "../../models/sellingItemModel";
-import SellingItemModel from "../../models/sellingItemModel";
+} from "../../models/itemModel";
+import SellingItemModel from "../../models/itemModel";
 
 export const create = async (
     sellingItemData: Partial<SellingItem>,
@@ -98,7 +98,7 @@ export const getAllSellingItems = async (
         };
     }
 
-   
+
 
     if (filters.availabilityStatus) {
         query.availabilityStatus = filters.availabilityStatus;

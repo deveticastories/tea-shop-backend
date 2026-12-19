@@ -7,9 +7,13 @@ import swaggerUi from "swagger-ui-express";
 import { swaggerSpec } from "./src/config/swagger";
 import apiKeyMiddleware from "./src/middleware/apiKeyMiddleware";
 import authRoutes from "./src/modules/auth/authRoutes";
-import sellingItemRoutes from "./src/modules/sellingItem/sellingItemRoutes";
-import savingCategoryRoutes from "./src/modules/savingCategory/savingCategoryRoutes";
+import sellingItemRoutes from "./src/modules/item/sellingItemRoutes";
+import savingCategoryRoutes from "./src/modules/category/savingCategoryRoutes";
 import orderRoutes from "./src/modules/order/orderRoutes";
+import vendorRoutes from "./src/modules/vendor/vendorRoutes";
+import purchaseRoutes from "./src/modules/purchase/purchaseRoutes";
+import savingRoutes from "./src/modules/saving/savingRoutes";
+
 const app: Application = express();
 
 app.disable("x-powered-by");
@@ -46,7 +50,11 @@ app.get("/", (req: Request, res: Response) => {
 app.use(apiKeyMiddleware);
 
 app.use("/api/auth", authRoutes);
-app.use("/api/selling-items", sellingItemRoutes);
-app.use("/api/saving-categories", savingCategoryRoutes);
-app.use("/api/orders",orderRoutes)
+app.use("/api/items", sellingItemRoutes);
+app.use("/api/categories", savingCategoryRoutes);
+app.use("/api/orders", orderRoutes)
+app.use("/api/vendors", vendorRoutes);
+app.use("/api/purchases", purchaseRoutes);
+app.use("/api/savings",savingRoutes)
+
 export default app;

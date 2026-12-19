@@ -1,9 +1,9 @@
+
 import mongoose from "mongoose";
 
 import * as savingCategoryRepository from "./savingCategoryRepository";
 import logger from "../../utils/logger";
 import { CreateSavingCategoryInput } from "../../validation/savingCategoryValidation";
-
 
 const getTodayIST = (): Date => {
     const now = new Date();
@@ -22,7 +22,11 @@ const getTodayIST = (): Date => {
 };
 
 const parseDueDate = (date: string): Date => {
-    return new Date(`${date}T00:00:00+05:30`);
+    const [year, month, day] = date.split("-").map(Number);
+
+    return new Date(
+        Date.UTC(year, month - 1, day),
+    );
 };
 
 const calculateSavePerDay = (
@@ -31,20 +35,10 @@ const calculateSavePerDay = (
 ): number => {
     const today = getTodayIST();
 
-    const dueDateIST = new Date(
-        dueDate.getTime() + 5.5 * 60 * 60 * 1000,
-    );
-
-    const dueDay = Date.UTC(
-        dueDateIST.getUTCFullYear(),
-        dueDateIST.getUTCMonth(),
-        dueDateIST.getUTCDate(),
-    );
-
     const daysRemaining = Math.max(
         1,
         Math.ceil(
-            (dueDay - today.getTime()) /
+            (dueDate.getTime() - today.getTime()) /
                 (24 * 60 * 60 * 1000),
         ),
     );
@@ -76,7 +70,7 @@ export const createSavingCategory = async (
         const dueDate = parseDueDate(data.dueDate);
         const today = getTodayIST();
 
-        if (dueDate < today) {
+        if (dueDate.getTime() < today.getTime()) {
             throw new Error(
                 "Due date cannot be in the past.",
             );
@@ -152,7 +146,9 @@ export const getAllSavingCategories = async (
     }
 };
 
-export const getSavingCategoryById = async (id: string) => {
+export const getSavingCategoryById = async (
+    id: string,
+) => {
     try {
         if (!mongoose.Types.ObjectId.isValid(id)) {
             throw new Error(
@@ -179,7 +175,9 @@ export const getSavingCategoryById = async (id: string) => {
     }
 };
 
-export const deleteSavingCategory = async (id: string) => {
+export const deleteSavingCategory = async (
+    id: string,
+) => {
     try {
         if (!mongoose.Types.ObjectId.isValid(id)) {
             throw new Error(

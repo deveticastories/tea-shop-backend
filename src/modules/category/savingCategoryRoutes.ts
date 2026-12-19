@@ -11,16 +11,16 @@ const router = Router();
 /**
  * @swagger
  * tags:
- *   name: Saving Categories
- *   description: Saving category management
+ *   name: Categories
+ *   description: Category management
  */
 
 /**
  * @swagger
- * /api/saving-categories:
+ * /api/categories:
  *   post:
- *     summary: Create saving category
- *     tags: [Saving Categories]
+ *     summary: Create Category
+ *     tags: [Categories]
  *     security:
  *       - apiKeyAuth: []
  *         bearerAuth: []
@@ -58,11 +58,11 @@ const router = Router();
  *                 example: One time
  *     responses:
  *       201:
- *         description: Saving category created successfully
+ *         description: Category created successfully
  *       400:
  *         description: Invalid request
  *       409:
- *         description: Saving category already exists
+ *         description: Category already exists
  */
 router.post(
     "/",
@@ -73,10 +73,10 @@ router.post(
 
 /**
  * @swagger
- * /api/saving-categories:
+ * /api/categories:
  *   get:
  *     summary: Get all saving categories
- *     tags: [Saving Categories]
+ *     tags: [Categories]
  *     security:
  *       - apiKeyAuth: []
  *         bearerAuth: []
@@ -109,10 +109,10 @@ router.get(
 
 /**
  * @swagger
- * /api/saving-categories/{id}:
+ * /api/categories/{id}:
  *   get:
- *     summary: Get saving category by ID
- *     tags: [Saving Categories]
+ *     summary: Get Category by ID
+ *     tags: [Categories]
  *     security:
  *       - apiKeyAuth: []
  *         bearerAuth: []
@@ -124,9 +124,9 @@ router.get(
  *           type: string
  *     responses:
  *       200:
- *         description: Saving category fetched successfully
+ *         description: Category fetched successfully
  *       404:
- *         description: Saving category not found
+ *         description: Category not found
  */
 router.get(
     "/:id",
@@ -136,10 +136,10 @@ router.get(
 
 /**
  * @swagger
- * /api/saving-categories/{id}:
+ * /api/categories/{id}:
  *   delete:
- *     summary: Delete saving category
- *     tags: [Saving Categories]
+ *     summary: Delete Category
+ *     tags: [Categories]
  *     security:
  *       - apiKeyAuth: []
  *         bearerAuth: []
@@ -151,9 +151,9 @@ router.get(
  *           type: string
  *     responses:
  *       200:
- *         description: Saving category deleted successfully
+ *         description: Category deleted successfully
  *       404:
- *         description: Saving category not found
+ *         description: Category not found
  */
 router.delete(
     "/:id",

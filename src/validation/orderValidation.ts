@@ -20,6 +20,10 @@ export const createOrderValidation = z
     .object({
         orderType: z.enum(ORDER_TYPES),
 
+        orderDate: z.coerce
+            .date()
+            .optional(),
+
         items: z
             .array(orderItemValidation)
             .optional(),
@@ -80,6 +84,10 @@ export const createOrderValidation = z
 export const updateOrderValidation = z
     .object({
         orderType: z.enum(ORDER_TYPES).optional(),
+
+        orderDate: z.coerce
+            .date()
+            .optional(),
 
         items: z
             .array(orderItemValidation)

@@ -76,7 +76,7 @@ SavingCategorySchema.index({ dueDate: 1 });
 
 const SavingCategoryModel =
     mongoose.model<SavingCategory>(
-        "SavingCategory",
+        "Category",
         SavingCategorySchema,
     );
 

@@ -42,6 +42,11 @@ const router = Router();
  *                   - Total only
  *                   - Pick items
  *                 example: Pick items
+ *               orderDate:
+ *                 type: string
+ *                 format: date-time
+ *                 description: Order date. Defaults to the current date and time if omitted.
+ *                 example: "2026-12-18T10:30:00.000Z"
  *               items:
  *                 type: array
  *                 description: Required for Pick items orders. Total is calculated automatically.
@@ -71,6 +76,7 @@ const router = Router();
  *               summary: Pick items order
  *               value:
  *                 orderType: Pick items
+ *                 orderDate: "2026-12-18T10:30:00.000Z"
  *                 items:
  *                   - sellingItemId: "6b24cd7e4beadbeee78a4c99"
  *                     quantity: 5
@@ -81,6 +87,7 @@ const router = Router();
  *               summary: Total only order
  *               value:
  *                 orderType: Total only
+ *                 orderDate: "2026-12-18T10:30:00.000Z"
  *                 totalAmount: 5000
  *                 note: Bulk order
  *     responses:
@@ -137,15 +144,15 @@ router.post(
  *         schema:
  *           type: string
  *           format: date
- *         example: "2026-12-18"
- *         description: Filter orders created from this date (inclusive).
+ *         example: "2026-12-01"
+ *         description: Filter orders by orderDate from this date (inclusive).
  *       - in: query
  *         name: endDate
  *         schema:
  *           type: string
  *           format: date
  *         example: "2026-12-18"
- *         description: Filter orders created until this date (inclusive).
+ *         description: Filter orders by orderDate until this date (inclusive).
  *     responses:
  *       200:
  *         description: Orders fetched successfully.
@@ -159,7 +166,6 @@ router.get(
     verifyToken,
     orderController.getAllOrders,
 );
-
 
 /**
  * @swagger
@@ -219,6 +225,11 @@ router.get(
  *                 enum:
  *                   - Total only
  *                   - Pick items
+ *               orderDate:
+ *                 type: string
+ *                 format: date-time
+ *                 description: Updated order date.
+ *                 example: "2026-12-18T10:30:00.000Z"
  *               items:
  *                 type: array
  *                 description: Send sellingItemId and quantity only. Totals are calculated automatically.

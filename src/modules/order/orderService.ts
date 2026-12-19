@@ -2,7 +2,7 @@
 import mongoose, { Types } from "mongoose";
 
 import * as orderRepository from "./orderRepository";
-import SellingItemModel from "../../models/sellingItemModel";
+import SellingItemModel from "../../models/itemModel";
 import logger from "../../utils/logger";
 
 import type { OrderType } from "../../models/orderModel";
@@ -191,10 +191,9 @@ export const getAllOrders = async (
             }
 
             const date = new Date(
-                `${value}T${
-                    isEndDate
-                        ? "23:59:59.999"
-                        : "00:00:00.000"
+                `${value}T${isEndDate
+                    ? "23:59:59.999"
+                    : "00:00:00.000"
                 }+05:30`,
             );
 
@@ -319,10 +318,10 @@ export const updateOrder = async (
                     data.items ??
                     (existingOrder.orderType === "Pick items"
                         ? existingOrder.items.map((item) => ({
-                              sellingItemId:
-                                  item.sellingItemId.toString(),
-                              quantity: item.quantity,
-                          }))
+                            sellingItemId:
+                                item.sellingItemId.toString(),
+                            quantity: item.quantity,
+                        }))
                         : []);
 
                 const { orderItems, totalAmount } =

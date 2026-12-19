@@ -15,16 +15,16 @@ const router = Router();
 /**
  * @swagger
  * tags:
- *   - name: Selling Items
- *     description: Selling item management APIs
+ *   - name: Items
+ *     description: Item management APIs
  */
 
 /**
  * @swagger
- * /api/selling-items:
+ * /api/items:
  *   post:
- *     summary: Create a selling item
- *     tags: [Selling Items]
+ *     summary: Create Item
+ *     tags: [Items]
  *     security:
  *       - apiKeyAuth: []
  *         bearerAuth: []
@@ -52,13 +52,13 @@ const router = Router();
  *                 example: Available
  *     responses:
  *       201:
- *         description: Selling item created successfully
+ *         description: Item created successfully
  *       400:
  *         description: Validation error
  *       401:
  *         description: Unauthorized
  *       409:
- *         description: Selling item already exists
+ *         description: Item already exists
  */
 router.post(
     "/",
@@ -69,10 +69,10 @@ router.post(
 
 /**
  * @swagger
- * /api/selling-items:
+ * /api/items:
  *   get:
- *     summary: Get all selling items
- *     tags: [Selling Items]
+ *     summary: Get all items
+ *     tags: [Items]
  *     parameters:
  *       - in: query
  *         name: page
@@ -99,7 +99,7 @@ router.post(
  *           type: boolean
  *     responses:
  *       200:
- *         description: Selling items fetched successfully
+ *         description: Items fetched successfully
  *       401:
  *         description: Invalid or missing API key
  */
@@ -110,10 +110,10 @@ router.get(
 
 /**
  * @swagger
- * /api/selling-items/{id}:
+ * /api/items/{id}:
  *   get:
- *     summary: Get selling item by ID
- *     tags: [Selling Items]
+ *     summary: Get item by ID
+ *     tags: [Items]
  *     parameters:
  *       - in: path
  *         name: id
@@ -122,11 +122,11 @@ router.get(
  *           type: string
  *     responses:
  *       200:
- *         description: Selling item fetched successfully
+ *         description: Item fetched successfully
  *       401:
  *         description: Invalid or missing API key
  *       404:
- *         description: Selling item not found
+ *         description: Item not found
  */
 router.get(
     "/:id",
@@ -135,10 +135,10 @@ router.get(
 
 /**
  * @swagger
- * /api/selling-items/{id}:
+ * /api/items/{id}:
  *   put:
- *     summary: Update selling item
- *     tags: [Selling Items]
+ *     summary: Update item
+ *     tags: [Items]
  *     security:
  *       - apiKeyAuth: []
  *         bearerAuth: []
@@ -168,13 +168,13 @@ router.get(
  *                 example: Available
  *     responses:
  *       200:
- *         description: Selling item updated successfully
+ *         description: Item updated successfully
  *       400:
  *         description: Validation error
  *       401:
  *         description: Unauthorized
  *       404:
- *         description: Selling item not found
+ *         description: Item not found
  */
 router.put(
     "/:id",
@@ -185,10 +185,10 @@ router.put(
 
 /**
  * @swagger
- * /api/selling-items/{id}:
+ * /api/items/{id}:
  *   delete:
- *     summary: Delete selling item
- *     tags: [Selling Items]
+ *     summary: Delete item
+ *     tags: [Items]
  *     security:
  *       - apiKeyAuth: []
  *         bearerAuth: []
@@ -200,11 +200,11 @@ router.put(
  *           type: string
  *     responses:
  *       200:
- *         description: Selling item deleted successfully
+ *         description: Item deleted successfully
  *       401:
  *         description: Unauthorized
  *       404:
- *         description: Selling item not found
+ *         description: Item not found
  */
 router.delete(
     "/:id",
@@ -214,10 +214,10 @@ router.delete(
 
 /**
  * @swagger
- * /api/selling-items/{id}/availability-status:
+ * /api/items/{id}/availability-status:
  *   patch:
- *     summary: Update selling item availability status
- *     tags: [Selling Items]
+ *     summary: Update item availability status
+ *     tags: [Items]
  *     security:
  *       - apiKeyAuth: []
  *         bearerAuth: []
@@ -242,13 +242,13 @@ router.delete(
  *                 example: Sold out
  *     responses:
  *       200:
- *         description: Selling item availability status updated successfully
+ *         description: Item availability status updated successfully
  *       400:
  *         description: Validation error
  *       401:
  *         description: Unauthorized
  *       404:
- *         description: Selling item not found
+ *         description: Item not found
  */
 router.patch(
     "/:id/availability-status",
@@ -259,10 +259,10 @@ router.patch(
 
 /**
  * @swagger
- * /api/selling-items/{id}/status:
+ * /api/items/{id}/status:
  *   patch:
- *     summary: Update selling item active/inactive status
- *     tags: [Selling Items]
+ *     summary: Update item active/inactive status
+ *     tags: [Items]
  *     security:
  *       - apiKeyAuth: []
  *         bearerAuth: []
@@ -286,13 +286,13 @@ router.patch(
  *                 example: true
  *     responses:
  *       200:
- *         description: Selling item status updated successfully
+ *         description: Item status updated successfully
  *       400:
  *         description: Validation error
  *       401:
  *         description: Unauthorized
  *       404:
- *         description: Selling item not found
+ *         description: Item not found
  */
 router.patch(
     "/:id/status",

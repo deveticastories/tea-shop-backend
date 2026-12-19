@@ -1,9 +1,9 @@
 import { Types } from "mongoose";
-import SavingCategoryModel from "../../models/savingCategoryModel.js";
+import SavingCategoryModel from "../../models/categoryModel.js";
 import type {
     SavingCategory,
     SavingRepeatType,
-} from "../../models/savingCategoryModel.js";
+} from "../../models/categoryModel.js";
 
 export interface SavingCategoryFilters {
     search?: string;
