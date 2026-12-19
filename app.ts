@@ -13,6 +13,8 @@ import orderRoutes from "./src/modules/order/orderRoutes";
 import vendorRoutes from "./src/modules/vendor/vendorRoutes";
 import purchaseRoutes from "./src/modules/purchase/purchaseRoutes";
 import savingRoutes from "./src/modules/saving/savingRoutes";
+import reportsRoutes from "./src/modules/reports/reportsRoutes";
+import userRoutes from "./src/modules/user/userRoutes";
 
 const app: Application = express();
 
@@ -55,6 +57,8 @@ app.use("/api/categories", savingCategoryRoutes);
 app.use("/api/orders", orderRoutes)
 app.use("/api/vendors", vendorRoutes);
 app.use("/api/purchases", purchaseRoutes);
-app.use("/api/savings",savingRoutes)
+app.use("/api/savings", savingRoutes)
+app.use("/api/reports", reportsRoutes);
+app.use("/api/users", userRoutes);
 
 export default app;
