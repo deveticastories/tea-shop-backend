@@ -1,33 +1,61 @@
+
 import mongoose from "mongoose";
 import config from "./dbConfig";
 
 const { mongoURI, dbName } = config;
 
-let db: mongoose.Connection;
+interface MongooseCache {
+    conn: typeof mongoose | null;
+    promise: Promise<typeof mongoose> | null;
+}
+
+declare global {
+    var mongooseCache: MongooseCache | undefined;
+}
+
+const cached: MongooseCache =
+    global.mongooseCache ||
+    (global.mongooseCache = {
+        conn: null,
+        promise: null,
+    });
 
 const connectDB = async () => {
-    try {
-        if (!mongoURI || !dbName) {
-            throw new Error("mongoURI and dbName must be defined");
-        }
+    if (!mongoURI || !dbName) {
+        throw new Error("mongoURI and dbName must be defined");
+    }
 
-        if (!db) {
-            await mongoose.connect(mongoURI, {
-                dbName,
-            });
-            db = mongoose.connection;
-        }
+    if (cached.conn) {
+        return cached.conn;
+    }
+
+    if (!cached.promise) {
+        cached.promise = mongoose.connect(mongoURI, {
+            dbName,
+            serverSelectionTimeoutMS: 15000,
+            connectTimeoutMS: 15000,
+        });
+    }
+
+    try {
+        cached.conn = await cached.promise;
+        console.log("MongoDB connected successfully");
+        return cached.conn;
     } catch (error) {
-        console.error("Error connecting to MongoDB:", error);
-        process.exit(1);
+        cached.promise = null;
+        cached.conn = null;
+
+        console.error("MongoDB connection failed:", error);
+        throw error;
     }
 };
 
 const getDB = () => {
-    if (!db) {
+    if (!cached.conn) {
         throw new Error("Database not initialized. Call connectDB first.");
     }
-    return db;
+
+    return cached.conn.connection;
 };
 
 export { connectDB, getDB };
