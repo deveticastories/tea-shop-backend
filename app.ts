@@ -24,9 +24,28 @@ app.use(helmet());
 
 app.use(
     cors({
-        origin: process.env.CLIENT_URL,
-        methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
-        allowedHeaders: ["Content-Type", "Authorization", "x-api-key"],
+        origin: [
+            "http://localhost:3000",
+            process.env.CLIENT_URL || "",
+            "https://tea-shop-backend-3xzv.onrender.com",
+        ].filter(Boolean),
+
+        methods: [
+            "GET",
+            "POST",
+            "PUT",
+            "PATCH",
+            "DELETE",
+            "OPTIONS",
+        ],
+
+        allowedHeaders: [
+            "Content-Type",
+            "Authorization",
+            "x-api-key",
+        ],
+
+        credentials: true,
     }),
 );
 
