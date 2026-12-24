@@ -11,8 +11,14 @@ const options: swaggerJsdoc.Options = {
         },
         servers: [
             {
-                url: `http://localhost:${process.env.PORT}`,
-                description: "Development Server",
+                url:
+                    process.env.NODE_ENV === "production"
+                        ? "https://tea-shop-backend-3xzv.onrender.com"
+                        : `http://localhost:${process.env.PORT || 3008}`,
+                description:
+                    process.env.NODE_ENV === "production"
+                        ? "Production Server"
+                        : "Development Server",
             },
         ],
         components: {
@@ -41,3 +47,4 @@ const options: swaggerJsdoc.Options = {
 };
 
 export const swaggerSpec = swaggerJsdoc(options);
+
